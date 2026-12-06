@@ -103,9 +103,11 @@
         list-style-type: decimal;
     }
 
-    // 図表の見出しはセンタリング
     figure {
-        text-align: center;
+        // 図表の見出しはセンタリング
+        figcaption {
+            text-align: center;
+        }
         margin: auto;
 
         img {

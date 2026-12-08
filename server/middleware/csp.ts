@@ -19,7 +19,7 @@ export default defineEventHandler((event) => {
         `script-src-attr 'unsafe-hashes' 'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM='`, // NuxtImg用hash
         `connect-src ${defaultSrc} https://*.google-analytics.com https://ep1.adtrafficquality.google`,
         `style-src ${defaultSrc} 'unsafe-inline' https://fonts.googleapis.com`,
-        `img-src ${defaultSrc} data: https://encrypted-tbn0.gstatic.com https://pagead2.googlesyndication.com`,
+        `img-src ${defaultSrc} data: https://encrypted-tbn0.gstatic.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google`,
         `font-src 'self' https://fonts.gstatic.com`,
         `frame-src ${defaultSrc} https://syndicatedsearch.goog https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google`,
     ].join('; ')

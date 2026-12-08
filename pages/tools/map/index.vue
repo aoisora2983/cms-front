@@ -406,6 +406,7 @@ const onClickDownload = function () {
                             type="color"
                         >
                         <input
+                            id="input-stroke-color-code"
                             v-model="strokeColor"
                             type="text"
                             class="ml-2 w-40"
@@ -434,6 +435,7 @@ const onClickDownload = function () {
                             type="color"
                         >
                         <input
+                            id="input-fill-color-code"
                             v-model="fillColor"
                             type="text"
                             class="ml-2 w-40"
@@ -460,6 +462,7 @@ const onClickDownload = function () {
                             type="color"
                         >
                         <input
+                            id="input-clicked-color-code"
                             v-model="clickedColor"
                             type="text"
                             class="ml-2 w-40"

@@ -6,6 +6,7 @@ export default defineEventHandler((event) => {
     const nonce = randomBytes(16).toString('base64')
     event.context.nonce = nonce
     const config = useRuntimeConfig()
+    const defaultSrc = `'self' https://*.google.com`
 
     let scriptSrc = `script-src 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`
     if (config.public.env === 'local') {
@@ -16,12 +17,12 @@ export default defineEventHandler((event) => {
         `default-src 'self' 'nonce-${nonce}'`,
         scriptSrc,
         `script-src-attr 'unsafe-hashes' 'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM='`, // NuxtImg用hash
-        `connect-src 'self' https://*.google-analytics.com https://ep1.adtrafficquality.google https://*.google.com`,
-        `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.google.com`,
-        `img-src 'self' data: https://encrypted-tbn0.gstatic.com https://*.google.com`,
+        `connect-src ${defaultSrc} https://*.google-analytics.com https://ep1.adtrafficquality.google`,
+        `style-src ${defaultSrc} 'unsafe-inline' https://fonts.googleapis.com`,
+        `img-src ${defaultSrc} data: https://encrypted-tbn0.gstatic.com https://pagead2.googlesyndication.com`,
         `font-src 'self' https://fonts.gstatic.com`,
-        `frame-src 'self' https://syndicatedsearch.goog`,
+        `frame-src ${defaultSrc} https://syndicatedsearch.goog https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google`,
     ].join('; ')
 
-    setResponseHeader(event, 'Content-Security-Policy-Report-Only', policy)
+    setResponseHeader(event, 'Content-Security-Policy', policy)
 })

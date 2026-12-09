@@ -29,7 +29,7 @@ const headIsOpen = ref(props.isOpen)
             :class="props.isOpen ? 'pointer-events-none bg-gray-200' : headIsOpen ? 'bg-gray-200' : 'h-full hover:bg-gray-200'"
             @click="headIsOpen = !headIsOpen"
         >
-            <div
+            <span
                 class="flex items-center justify-center"
                 :class="headIsOpen ? 'w-11/12' : ''"
             >
@@ -41,7 +41,7 @@ const headIsOpen = ref(props.isOpen)
                 <p class="ml-2">
                     目次
                 </p>
-            </div>
+            </span>
         </button>
         <ol
             :class="headIsOpen ? '' : 'hidden'"

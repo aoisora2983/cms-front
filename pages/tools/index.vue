@@ -73,8 +73,8 @@ const tools = [
                 >
                     <NuxtLink :href="tool.url">
                         <dl class="flex flex-col">
-                            <dt class="order-2 px-4 py-4 text-center">
-                                <h2 class="text-lg font-bold">{{ tool.title }}</h2>
+                            <dt class="order-2 px-4 py-4 text-center text-lg font-bold">
+                                {{ tool.title }}
                             </dt>
                             <dd class="order-1 flex items-center justify-center pt-8">
                                 <i class="material-icons mr-2 text-8xl text-blue-800">{{ tool.icon }}</i>

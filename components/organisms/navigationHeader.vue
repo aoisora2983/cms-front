@@ -118,7 +118,6 @@ const searchGoogle = () => {
                     >
                         <span
                             class="py-1 border-none w-12 rounded-l-full"
-                            type="text"
                         >
                             _
                         </span>

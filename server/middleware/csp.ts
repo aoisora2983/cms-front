@@ -8,16 +8,16 @@ export default defineEventHandler((event) => {
     const config = useRuntimeConfig()
     const defaultSrc = `'self' https://*.google.com`
 
-    let scriptSrc = `script-src 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`
+    let connectSrc = `${defaultSrc} https://*.google-analytics.com https://ep1.adtrafficquality.google`
     if (config.public.env === 'local') {
-        scriptSrc += ' ' + config.public.apiUrl
+        connectSrc += ' ' + config.public.apiUrl
     }
 
     const policy = [
         `default-src 'self' 'nonce-${nonce}'`,
-        scriptSrc,
+        `script-src 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`,
         `script-src-attr 'unsafe-hashes' 'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM='`, // NuxtImg用hash
-        `connect-src ${defaultSrc} https://*.google-analytics.com https://ep1.adtrafficquality.google`,
+        `connect-src ${connectSrc}`,
         `style-src ${defaultSrc} 'unsafe-inline' https://fonts.googleapis.com`,
         `img-src ${defaultSrc} data: https://encrypted-tbn0.gstatic.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google`,
         `font-src 'self' https://fonts.gstatic.com`,

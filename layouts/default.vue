@@ -14,15 +14,13 @@ const getCanonicalPath = (path: string) => {
     return baseUrl + path
 }
 
-const scripts: { type: string, async?: boolean, src?: string, innerHTML?: string }[] = []
+const scripts: { async?: boolean, src?: string, innerHTML?: string }[] = []
 if (config.public.gtm != '') {
     scripts.push({
-        type: 'text/javascript',
         async: true,
         src: `https://www.googletagmanager.com/gtm.js?id=${config.public.gtm}`,
     })
     scripts.push({
-        type: 'text/javascript',
         innerHTML: `window.dataLayer = window.dataLayer || [];
                     function gtag(){dataLayer.push(arguments);}
                     gtag('js', new Date());`,

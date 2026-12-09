@@ -489,7 +489,7 @@ const onClickDownload = function () {
                 />
             </div>
         </section>
-        <section>
+        <div>
             <div
                 class="overflow-x-auto border m-4 flex items-center justify-center"
             >
@@ -544,7 +544,7 @@ const onClickDownload = function () {
                     @click="onClickDownload"
                 />
             </div>
-        </section>
+        </div>
         <section class="mt-8 mb-20">
             <h2 class="text-xl border-b-2 border-gray-800 p-2 mb-2">
                 使い方

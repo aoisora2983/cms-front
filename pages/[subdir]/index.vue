@@ -32,6 +32,7 @@ useHead({
     meta: [
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
+        { name: 'robots', content: 'noindex, follow' },
     ],
 })
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getOpenTagList } from '~/api/apis/blog/getOpenTagList'
-import { getOpenPortfolioList } from '~/api/apis/portfolio/getOpenPortfolioList'
+// import { getOpenPortfolioList } from '~/api/apis/portfolio/getOpenPortfolioList'
 
 const { addJsonLd } = useJsonLd()
 
@@ -19,7 +19,7 @@ useSeoMeta({
     description: description,
 })
 
-const portfolioList = await getOpenPortfolioList()
+// const portfolioList = await getOpenPortfolioList()
 
 const tagList = await getOpenTagList({
     id_sub_site: 0,
@@ -58,7 +58,8 @@ addJsonLd({
                     class="flex-grow p-4 md:px-4 md:py-8"
                 >
                     <p class="mb-8 text-center">
-                        PHP・Go・Nuxt等を勉強しているエンジニアの技術ブログ・ポートフォリオ
+                        PHP・Go・Nuxt等を勉強しているエンジニアの技術ブログ
+                        <!-- ・ポートフォリオ -->
                     </p>
                     <h1 class="text-2xl sm:text-4xl font-bold mt-4 mb-10 text-center">
                         WA
@@ -79,7 +80,7 @@ addJsonLd({
                         技術記事など
                     </p>
                     <ul
-                        class="flex w-full max-w-full flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap mb-4 pr-8 [mask-image:linear-gradient(to_right,#000_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent_100%)]"
+                        class="flex w-full max-w-full flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap pb-4 mb-4 pr-8 [mask-image:linear-gradient(to_right,#000_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent_100%)]"
                     >
                         <li
                             v-for="(tag, index) in tagList"
@@ -106,7 +107,7 @@ addJsonLd({
                 </div>
             </div>
         </section>
-        <section
+        <!-- <section
             id="portfolio-list"
             class="bg-white"
         >
@@ -140,6 +141,6 @@ addJsonLd({
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
     </main>
 </template>

@@ -8,7 +8,7 @@ export default defineEventHandler((event) => {
     const config = useRuntimeConfig()
     const defaultSrc = `'self' https://*.google.com`
 
-    let connectSrc = `${defaultSrc} https://*.google-analytics.com https://ep1.adtrafficquality.google`
+    let connectSrc = `${defaultSrc} https://*.google-analytics.com https://ep1.adtrafficquality.google https://*.clarity.ms`
     if (config.public.env === 'local') {
         connectSrc += ' ' + config.public.apiUrl
     }

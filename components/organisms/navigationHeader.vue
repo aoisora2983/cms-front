@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getOpenTagList } from '~/api/apis/blog/getOpenTagList'
-import { getOpenSubSiteList } from '~/api/apis/subSite/getOpenSubSiteList'
+// import { getOpenSubSiteList } from '~/api/apis/subSite/getOpenSubSiteList'
 
 interface Props {
     idSubSite?: number
@@ -19,26 +19,27 @@ interface Header {
     children?: Array<Header>
 }
 
-const subSites = await getOpenSubSiteList()
+// const subSites = await getOpenSubSiteList()
 
-const blogs: Array<Header> = [{
-    label: 'Tech', url: '/blog', strict: true, icon: 'terminal',
-}]
+// const blogs: Array<Header> = [{
+//     label: 'Tech', url: '/blog', strict: true, icon: 'terminal',
+// }]
 
-for (let index = 0; index < subSites.length; index++) {
-    const subSite = subSites[index]
-    if (typeof subSite !== 'undefined') {
-        blogs.push({
-            label: subSite.subdir_name, url: '/' + subSite.subdir_name, strict: true, icon: subSite.icon_text,
-        })
-    }
-}
+// for (let index = 0; index < subSites.length; index++) {
+//     const subSite = subSites[index]
+//     if (typeof subSite !== 'undefined') {
+//         blogs.push({
+//             label: subSite.subdir_name, url: '/' + subSite.subdir_name, strict: true, icon: subSite.icon_text,
+//         })
+//     }
+// }
 
 const headers: Ref<Header[]> = ref([
     { label: 'HOME', url: '/', strict: true, icon: 'home' },
-    { label: 'Portfolio', url: '/portfolio', strict: true, icon: 'work' },
-    { label: 'Blog', url: '', strict: true, icon: 'description', isOpen: false, children: blogs },
-    { label: 'Tools', url: '/tools', strict: true, icon: 'service_toolbox' },
+    // { label: 'Portfolio', url: '/portfolio', strict: true, icon: 'work' },
+    // { label: 'Blog', url: '', strict: true, icon: 'description', isOpen: false, children: blogs },
+    { label: 'Blog', url: '/blog', strict: false, icon: 'description' },
+    // { label: 'Tools', url: '/tools', strict: true, icon: 'service_toolbox' },
 ])
 
 const route = useRoute()

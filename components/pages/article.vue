@@ -202,7 +202,7 @@ addJsonLd({
         },
     },
     'datePublished': article.content.published_start_time,
-    'dateModified': article.content.published_updated_time,
+    'dateModified': updatedAt.isAfter(publishedAt) ? article.content.published_updated_time : article.content.published_start_time,
 })
 </script>
 
@@ -253,7 +253,7 @@ addJsonLd({
                     </dd>
                 </dl>
                 <dl
-                    v-if="publishedAt.format('YYYY年 MM月 DD日') !== updatedAt.format('YYYY年 MM月 DD日')"
+                    v-if="updatedAt.isAfter(publishedAt)"
                     class="flex justify-end"
                 >
                     <dt>更新日</dt>

@@ -33,6 +33,26 @@ breadcrumb.push({
 
 const publishedAt = dayjs(article.published_start_time)
 const updatedAt = dayjs(article.published_updated_time)
+
+const config = useRuntimeConfig()
+
+if (config.public.googleAdSense != '') {
+    useHead({
+        meta: [
+            {
+                name: 'google-adsense-account',
+                content: config.public.googleAdSense,
+            },
+        ],
+        script: [
+            {
+                src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + config.public.googleAdSense,
+                crossorigin: 'anonymous',
+                async: true,
+            },
+        ],
+    })
+}
 </script>
 
 <template>

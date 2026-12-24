@@ -56,6 +56,7 @@ addJsonLd({
                 <span
                     v-else
                     class="px-2 text-gray-900"
+                    aria-current="page"
                 >
                     {{ item.label }}
                 </span>

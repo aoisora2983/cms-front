@@ -28,18 +28,6 @@ if (config.public.gtm != '') {
 }
 
 const metaList: { name: string, content: string }[] = []
-if (config.public.googleAdSense != '') {
-    metaList.push({
-        name: 'google-adsense-account',
-        content: config.public.googleAdSense,
-    })
-
-    scripts.push({
-        async: true,
-        src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + config.public.googleAdSense,
-        crossorigin: 'anonymous',
-    })
-}
 
 metaList.push({
     property: 'og:url',

@@ -41,11 +41,7 @@ export default defineNuxtConfig({
             viewport: 'width=device-width, initial-scale=1',
             meta: [
                 {
-                    name: 'icon',
-                    content: 'favicon.ico',
-                },
-                {
-                    name: 'apple-touchi-icon',
+                    name: 'apple-touch-icon',
                     content: 'webclip.png',
                 },
                 {
@@ -71,6 +67,7 @@ export default defineNuxtConfig({
             ],
             link: [
                 { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons&display=block' },
+                { rel: 'icon', href: '/favicon.ico' },
             ],
         },
         pageTransition: {

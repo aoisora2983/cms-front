@@ -28,7 +28,7 @@ const tagList = await getOpenTagList({
 const config = useRuntimeConfig()
 addJsonLd({
     '@type': 'WebSite',
-    'url': config.public.siteTitle,
+    'url': config.public.siteUrl,
     'name': title,
     'potentialAction': {
         '@type': 'SearchAction',

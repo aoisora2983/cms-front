@@ -210,6 +210,7 @@ const searchGoogle = () => {
                             <span
                                 v-else
                                 class="px-4 py-2 opacity-50 flex justify-start items-center"
+                                aria-current="page"
                             >
                                 <i
                                     class="material-icons mr-2 text-2xl"

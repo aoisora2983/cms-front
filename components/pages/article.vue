@@ -195,7 +195,7 @@ addJsonLd({
     },
     'publisher': {
         '@type': 'Organization',
-        'name': config.public.author,
+        'name': config.public.siteTitle,
         'logo': {
             '@type': 'ImageObject',
             'url': config.public.imageUrl + '/img/logo.webp',
